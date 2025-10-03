@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Notas{% endblock %}
+{% block content %}
+
+  {% if current_user.is_authenticated %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h3 m-0">Tus notas</h1>
+      <a class="btn btn-primary" href="{{ url_for('create') }}">➕ Nueva nota</a>
+    </div>
+
+    {% if notes %}
+      <div class="list-group">
+        {% for n in notes %}
+          <div class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">{{ n.title }}</h5>
+              <small>#{{ n.id }}</small>
+            </div>
+            <p class="mb-2 prewrap">{{ n.content }}</p>
+            <div class="d-flex gap-2">
+              <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit', note_id=n.id) }}">Editar</a>
+              <form method="post" action="{{ url_for('delete', note_id=n.id) }}" onsubmit="return confirm('¿Eliminar esta nota?');">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-muted">No hay notas todavía. Crea la primera 👉</div>
+    {% endif %}
+
+  {% else %}
+    <div class="text-center mt-5">
+      <h2>Bienvenido a tu app de notas</h2>
+      <p>Inicia sesión para ver y crear tus notas.</p>
+      <a class="btn btn-primary" href="{{ url_for('login') }}">Iniciar sesión</a>
+      <a class="btn btn-secondary" href="{{ url_for('register') }}">Registrarse</a>
+    </div>
+  {% endif %}
+
+{% endblock %}
